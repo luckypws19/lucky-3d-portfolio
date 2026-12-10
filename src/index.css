@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #050505;
+    --bg-secondary: #0a0a12;
+    --neon-cyan: #00f5ff;
+    --electric-purple: #8b5cf6;
+    --accent-blue: #2563eb;
+    --text-primary: #f5f5f5;
+    --cursor-x: 50vw;
+    --cursor-y: 50vh;
+  }
+
+  html {
+    background-color: #050505;
+    color: #f5f5f5;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: #050505;
+    color: #f5f5f5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  a[href],
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  summary,
+  select,
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  /* High-contrast accessible keyboard focus ring */
+  :focus-visible {
+    outline: 2px solid #00f5ff;
+    outline-offset: 3px;
+  }
+
+  /* Custom slim cybernetic scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00f5ff 0%, #8b5cf6 100%);
+    border-radius: 0px;
+  }
+}
+
+@layer utilities {
+  /* Architectural chamfered sci-fi panel (avoids generic Bootstrap rounded cards) */
+  .chamfer-panel {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 18px) 0,
+      100% 18px,
+      100% 100%,
+      18px 100%,
+      0 calc(100% - 18px)
+    );
+  }
+
+  .chamfer-btn {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 12px) 0,
+      100% 12px,
+      100% 100%,
+      12px 100%,
+      0 calc(100% - 12px)
+    );
+  }
+
+  .glass-hud {
+    background: rgba(10, 10, 18, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .cyber-grid-bg {
+    background-size: 56px 56px;
+    background-image:
+      linear-gradient(to right, rgba(0, 245, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(139, 92, 246, 0.045) 1px, transparent 1px);
+  }
+
+  .text-gradient-cyber {
+    background: linear-gradient(115deg, #f5f5f5 15%, #00f5ff 62%, #8b5cf6 98%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .scanline-overlay {
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(255, 255, 255, 0.014) 4px
+    );
+  }
+}
